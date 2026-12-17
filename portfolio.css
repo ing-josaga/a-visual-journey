@@ -1,0 +1,253 @@
+@font-face {
+  font-family: "Fraunces";
+  src: url("fonts/fraunces.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("fonts/dm-sans.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("fonts/dm-sans-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --ink: #102f42;
+  --text: #354e5b;
+  --secondary: #496371;
+  --teal: #006e71;
+  --rule: #d5e1e3;
+  --pale: #f1f7f6;
+  --paper: #fff;
+  --serif: "Fraunces", Georgia, serif;
+  --gutter: clamp(22px, 6vw, 92px);
+  --space: clamp(35px, 5vw, 68px);
+  --gap: clamp(14px, 1.6vw, 23px);
+}
+* { box-sizing: border-box }
+html { scroll-behavior: smooth; scroll-padding-top: 24px }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.62 "DM Sans", Arial, sans-serif; -webkit-font-smoothing: antialiased }
+figure, h1, h2, h3, p { margin: 0 }
+h1, h2, h3 { font: 400 1em/1.09 var(--serif); letter-spacing: -.04em; text-wrap: balance }
+h2 { font-size: clamp(37px, 4vw, 54px) }
+h3 { font-size: clamp(31px, 3.2vw, 45px) }
+img { width: 100%; height: auto; display: block }
+a { color: inherit; text-decoration: none }
+button { font: inherit; color: inherit; cursor: pointer }
+a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 5px }
+.icon { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none }
+.wrap { width: min(1180px, 100% - var(--gutter) * 2); margin-inline: auto }
+.skip { position: fixed; top: -8rem; left: 16px; z-index: 3; padding: 12px 18px; background: white }
+.skip:focus { top: 16px }
+.mast, nav, .wordmark, .linkedin, .place, .cover figcaption, .section-title, .series, .dateline, .eyebrow, footer, footer a {
+  display: flex;
+  align-items: center;
+}
+.mast, .cover figcaption, .section-title, footer { justify-content: space-between }
+.mast { min-height: 82px; gap: 18px }
+.wordmark { gap: 13px; font: 400 24px/1 var(--serif); letter-spacing: -.036em }
+.mark { width: 45px; height: 32px }
+nav { gap: clamp(22px, 3vw, 42px); font-size: 15px; font-weight: 700 }
+nav a, footer a { min-height: 44px; display: inline-flex; align-items: center; gap: 6px }
+nav a:hover, .series:hover, footer a:hover { color: var(--teal); text-decoration: underline; text-underline-offset: 5px }
+.linkedin { color: var(--teal) }
+.linkedin .icon, footer .icon { width: 17px; height: 17px; stroke-width: 2 }
+.linkedin::before { content: ""; height: 20px; width: 1px; margin-right: clamp(14px, 2.4vw, 29px); background: var(--rule) }
+
+/* The cover and every panel image retain their own proportions. */
+.intro, .outlook { position: relative; isolation: isolate; overflow: hidden }
+.intro { background: var(--pale) }
+.waterlines { position: absolute; z-index: -1; right: 0; bottom: 0; width: min(70%, 1150px); height: 100%; color: #559e9b; stroke: currentColor; stroke-width: 1.05px; opacity: .23; pointer-events: none }
+.hero, .composition { display: grid; gap: var(--space); align-items: center }
+.hero { grid-template-columns: 40fr 60fr; padding-block: clamp(48px, 5vw, 74px) }
+.hero > *, .composition > * { min-width: 0 }
+.eyebrow, .dateline { color: var(--teal); font-size: 12px; line-height: 1.4; font-weight: 700; letter-spacing: .135em; text-transform: uppercase; gap: 13px; margin-bottom: 18px }
+.eyebrow::before, .dateline span::after { content: ""; display: block; width: 35px; height: 2px; background: #25918e }
+h1 { font-size: clamp(47px, 4.85vw, 68px); line-height: 1.03; letter-spacing: -.055em }
+h1 span { display: block }
+.role { color: var(--teal); margin-block: 17px; font-size: clamp(17px, 1.46vw, 20px); font-weight: 700; letter-spacing: -.018em; line-height: 1.4 }
+.role span { margin-inline: 4px }
+.headline > p:last-child, .text > p:not(.dateline) { color: var(--text); max-width: 47ch; text-wrap: pretty }
+figcaption { color: var(--secondary); font-size: 14px; line-height: 1.4; margin-top: 10px; text-wrap: pretty }
+.cover figcaption { gap: 15px; flex-wrap: wrap }
+.place { gap: 7px }
+.place .icon { color: var(--teal) }
+time { font-variant-numeric: tabular-nums }
+.frame { position: relative; border-radius: 4px; background: #e2edec }
+.zoom, .zoom img { border-radius: inherit; display: block }
+.zoom { cursor: zoom-in }
+.expand, .paired { position: absolute; display: grid; place-items: center; background: #0a273bd9; color: white; border-radius: 50% }
+.expand { width: 36px; height: 36px; top: 12px; left: 12px; pointer-events: none; transition: opacity .2s; opacity: 0 }
+.cover .expand, .lead .expand { top: auto; bottom: 14px; left: 14px }
+.zoom:hover .expand, .zoom:focus-visible .expand { opacity: 1 }
+.paired { bottom: 9px; right: 9px; padding: 6px 13px; display: flex; gap: 7px; border-radius: 20px; font-size: 14px; font-weight: 700 }
+.paired:hover { background: var(--teal) }
+@media (hover: none) {
+  .lead .expand, .cover .expand, .single .expand { opacity: 1 }
+}
+
+/* A story has a lead and a strip, one photograph, or two related views. */
+.section-title { padding: 50px 0 26px; gap: 14px; border-bottom: 1px solid var(--ink) }
+.years { gap: 0; color: var(--teal); font-size: 15px; font-variant-numeric: tabular-nums }
+.years a { gap: 0 }
+.years a + a::before { content: ""; width: clamp(13px, 2.6vw, 38px); height: 1px; margin-inline: 13px; background: #acc6c8 }
+.chapter { padding-block: var(--space); border-bottom: 1px solid var(--rule) }
+.section-title + .chapter { padding-top: clamp(32px, 3.4vw, 47px) }
+.composition { grid-template-columns: 59fr 41fr }
+.composition .text { grid-column: 2; grid-row: 1; padding-bottom: 24px }
+.reverse .composition { grid-template-columns: 41fr 59fr }
+.reverse .text { grid-column: 1 }
+.single-story .composition { grid-template-columns: 49fr 51fr }
+.single-story.reverse .composition { grid-template-columns: 51fr 49fr }
+.dateline { margin-bottom: 15px; font-size: 12px; letter-spacing: .105em }
+.dateline span { display: inline-flex; align-items: center; gap: 13px; font-size: 17px; letter-spacing: .045em }
+.dateline span::after { width: 27px; height: 1px }
+.text p:not(.dateline) { margin-top: 18px }
+.series { color: var(--teal); gap: 9px; margin-top: 20px; min-height: 44px; width: fit-content; font-size: 15px; font-weight: 700 }
+.series .icon:last-child { margin-left: 4px }
+.strip { display: flex; gap: var(--gap); align-items: flex-start; margin-top: clamp(24px, 2.55vw, 36px) }
+.strip figure { flex: var(--ratio) 1 0%; min-width: 0 }
+.strip figcaption { font-size: 13.5px; margin-top: 8px }
+.meetings .composition { grid-template-columns: 30fr 70fr; gap: 4% }
+.meetings .text { grid-column: 1 }
+.pair { display: flex; align-items: flex-start; gap: var(--gap) }
+.pair figure { flex: var(--ratio) 1 0%; min-width: 0 }
+.storm, .studies, .personal .chapter { border-bottom: 0 }
+#education, .personal { border-top: 1px solid var(--rule) }
+.outlook { background: #10364a; color: white; padding-block: var(--space) }
+.outlook .waterlines { opacity: .32; width: 55%; color: #6eccc7; mask-image: linear-gradient(90deg, transparent 10%, black 82%) }
+.outlook h2 { font-size: clamp(36px, 3vw, 44px) }
+.outlook p { margin-top: 16px; max-width: min(63ch,70%); color: #e1eff2; font-size: 18px; text-wrap: pretty }
+footer { gap: 24px; padding-block: 22px; font-size: 14px; color: var(--secondary) }
+footer a { flex-shrink: 0; color: var(--teal); font-weight: 700 }
+@media (max-width: 1024px) {
+  :root { --gutter: 4.5vw; --space: 4.5vw }
+  body { font-size: 16px }
+  .hero { grid-template-columns: 42fr 58fr }
+  h1 { font-size: 5.2vw }
+  .composition { grid-template-columns: 55fr 45fr }
+  .reverse .composition { grid-template-columns: 45fr 55fr }
+  .meetings .composition { grid-template-columns: 34fr 66fr }
+  .series { margin-top: 12px }
+  .text p:not(.dateline) { margin-top: 12px }
+  .strip figcaption { font-size: 13px }
+  .cover figcaption { font-size: 13px; gap: 6px }
+}
+@media (max-width: 760px) {
+  :root { --gutter: max(20px, 6vw); --space: 38px; --gap: 14px }
+  .mast { min-height: 74px }
+  .mark { width: 36px }
+  .wordmark { gap: 9px; font-size: 21px }
+  nav { gap: 18px; font-size: 14px }
+  .linkedin::before { display: none }
+  .hero, .chapter .composition { display: flex; flex-direction: column; gap: 24px; align-items: stretch }
+  .hero { padding-block: 40px 32px }
+  h1 { font-size: clamp(41px, 9vw, 60px) }
+  .role { margin-block: 13px; font-size: 18px }
+  .eyebrow { font-size: 11px; margin-bottom: 14px }
+  .waterlines { width: 100%; height: 48%; opacity: .16; mask-image: linear-gradient(transparent, black 32%,black 85%,transparent) }
+  .headline > p:last-child, .text > p:not(.dateline) { max-width: 62ch }
+  .section-title { padding: 36px 0 18px }
+  .years a + a::before { width: 14px; margin-inline: 8px }
+  .chapter .text { padding: 0 }
+  .dateline { margin-bottom: 10px }
+  .series { margin-top: 7px; margin-bottom: -10px }
+  figcaption { font-size: 13px; margin-top: 8px }
+  .strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px var(--gap); margin-top: 20px }
+  .strip figure { grid-column: span 2 }
+  .strip figure:nth-child(-n+2) { grid-column: span 3 }
+  .zana .strip figure:nth-child(3), .zana .strip figure:nth-child(4) { grid-column: span 2 }
+  .internship .strip, .studies .strip { display: flex; flex-wrap: wrap }
+  .internship .strip figure, .studies .strip figure { flex: var(--ratio) 1 0% }
+  .internship .strip figure:nth-child(1), .studies .strip figure:nth-child(2) { flex-basis: 33%; flex-grow: 0 }
+  .internship .strip figure:nth-child(2), .studies .strip figure:nth-child(1) { flex-basis: calc(67% - var(--gap)); flex-grow: 0 }
+  .internship .strip figure:nth-child(n+3), .studies .strip figure:nth-child(n+3) { min-width: 16% }
+  .outlook p { font-size: 17px; max-width: 53ch }
+  .outlook .waterlines { opacity: .16; height: 100% }
+  footer { font-size: 13px }
+  .credit { display: none }
+}
+@media (max-width: 580px) {
+  .mast { flex-wrap: wrap; gap: 3px; padding: 15px 0 4px }
+  .mast nav { width: 100%; gap: 20px }
+  .linkedin { margin-left: auto }
+  .section-title { flex-direction: column; align-items: flex-start; gap: 6px; padding-bottom: 8px }
+  .years { width: 100%; max-width: 394px; font-size: 14px }
+  .years a + a { flex: 1 }
+  .years a + a::before { flex: 1; margin-inline: clamp(6px, 2.1vw, 12px); width: auto }
+  #education .years { width: 120px }
+  .cover figcaption { flex-wrap: nowrap; gap: 12px; align-items: flex-start }
+  .place { align-items: flex-start }
+  .cover time { white-space: nowrap }
+  .strip { gap: 17px 12px }
+  .strip figcaption { font-size: 12.5px }
+  .strip, .internship .strip, .studies .strip { --gap: 12px }
+  .pair { flex-direction: column; gap: 20px }
+  .pair figure { flex: none; width: 100% }
+  .credit { display: none }
+}
+@media (max-width: 375px) {
+  :root { --gutter: 17px }
+  .mast nav { font-size: 13px; gap: 14px }
+  h1 { font-size: 11.5vw }
+  .role { font-size: 16px }
+  .dateline { font-size: 11px; gap: 9px }
+  .dateline span { gap: 9px }
+  footer { gap: 10px; font-size: 12px }
+}
+
+/* Full-size image viewer */
+html:has(#viewer[open]) { overflow: hidden }
+#viewer {
+  color: #fff; background: #081d2b; border: 0;
+  width: 100%; height: 100%; height: 100dvh; max-width: none; max-height: none;
+  padding: 0 clamp(14px, 2vw, 36px); margin: 0;
+}
+#viewer[open] { display: grid; grid-template-rows: auto minmax(0,1fr) auto; align-items: stretch }
+#viewer::backdrop { background: #081d2b }
+.toolbar { display: flex; gap: 22px; align-items: center; padding-block: 12px; font-size: 15px }
+#position { font-variant-numeric: tabular-nums; margin-left: auto; color: #c4dce0; white-space: nowrap }
+#viewer button { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; background: transparent; border: 1px solid #85979e; border-radius: 50% }
+#viewer button:not(:disabled):hover { color: var(--ink); background: white }
+#viewer :focus-visible { outline-color: #fff }
+#viewer button:disabled { opacity: .32; cursor: auto }
+.image-area { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 20px; min-height: 0 }
+.stage { position: relative; width: 100%; height: 100%; min-height: 0; display: grid; place-items: center; touch-action: pan-y pinch-zoom }
+.stage img { position: absolute; width: auto; height: auto; max-height: 100%; max-width: 100%; object-fit: contain }
+#caption { padding: 18px 12px 22px; align-self: center; text-align: center; max-width: 80ch; margin-inline: auto; line-height: 1.45; text-wrap: balance }
+#error a { text-decoration: underline }
+@media (max-width: 760px) {
+  #viewer { padding-inline: 12px }
+  .toolbar { gap: 12px; font-size: 13px }
+  #context { line-height: 1.3 }
+  .image-area { grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0,1fr) auto; gap: 12px 32px }
+  .stage { grid-row: 1; grid-column: 1 / -1 }
+  #prev { justify-self: end }
+  #caption { font-size: 15px; padding: 15px 6px max(22px,env(safe-area-inset-bottom)) }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .toolbar { padding-block: 4px }
+  .image-area { display: grid; grid-template-columns: auto minmax(0,1fr) auto; grid-template-rows: 1fr; gap: 10px }
+  .stage { grid-column: 2 }
+  #caption { font-size: 14px; padding: 8px 6px }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto }
+  .expand { transition: none }
+}
+@media print {
+  :root { --gutter: 0px; --space: 20px }
+  .mast nav, .series, .years, .expand, .paired, footer a, #viewer[open], .waterlines { display: none }
+  .intro, .outlook { background: white; color: var(--ink) }
+  .outlook p { max-width: none; color: var(--text) }
+  .composition, .strip, figure { break-inside: avoid }
+  .section-title { break-after: avoid }
+}
