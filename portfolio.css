@@ -251,3 +251,15 @@ html:has(#viewer[open]) { overflow: hidden }
   .composition, .strip, figure { break-inside: avoid }
   .section-title { break-after: avoid }
 }
+
+/* Community service additions */
+.privacy-note { margin-top: 18px; font-size: 13px; color: var(--secondary); }
+.community .strip figure { flex: 1 1 0; }
+.community .strip { align-items: start; }
+@media (max-width: 760px) {
+  .community .strip figure { grid-column: span 3; }
+}
+@media (max-width: 580px) {
+  .mast nav { flex-wrap: wrap; column-gap: clamp(9px, 2.8vw, 18px); row-gap: 0; }
+  .mast nav .linkedin { margin-left: 0; }
+}
